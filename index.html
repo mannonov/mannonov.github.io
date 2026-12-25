@@ -3,114 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0d1f">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f1faff">
 <title>Jakha Soft: Android apps</title>
-<meta name="description" content="Android apps and games by Jakha Soft.">
-<link rel="icon" href="icon.png">
+<meta name="description" content="Simple, thoughtful software for everyday life. Android apps and games by Jakha Soft.">
+<link rel="icon" href="jakhasoft-192.png">
+<link rel="apple-touch-icon" href="jakhasoft-192.png">
 <style>
+/* Palette sampled from the Jakha Soft Google Play header: six wave bands, sky to navy. */
+:root{--sky:#f1faff;--pale:#c2e6f8;--light:#6fbaed;--blue:#3b74d3;--indigo:#2e3d90;--navy:#11173e;
+--ink:var(--navy);--muted:#3f4a78;--card:#fff;--line:#d5ecf9;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--r:24px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:#0b0d1f}
-body{margin:0;min-height:100vh;color:#eef0ff;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-.sky{position:fixed;inset:0;z-index:-1;background:
- radial-gradient(60rem 40rem at 10% -10%,#4b2a8f88,transparent 60%),
- radial-gradient(50rem 36rem at 100% 10%,#0f766e77,transparent 60%),
- radial-gradient(50rem 40rem at 50% 120%,#b4234a55,transparent 60%),#0b0d1f}
-.snow{position:absolute;inset:-200px 0 0;background-image:
- radial-gradient(2px 2px at 20px 30px,#fff9,transparent),
- radial-gradient(1.5px 1.5px at 120px 90px,#fff7,transparent),
- radial-gradient(1px 1px at 70px 160px,#fff6,transparent),
- radial-gradient(2.5px 2.5px at 170px 180px,#fff5,transparent);
- background-size:200px 200px;animation:fall 14s linear infinite}
-@keyframes fall{to{transform:translateY(200px)}}
-.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
-header{text-align:center;padding:4.5rem 0 2.5rem}
-h1{margin:0;font-size:clamp(3rem,11vw,6rem);line-height:1;letter-spacing:-.04em;font-weight:900;background:linear-gradient(100deg,#ffd166,#ff6b8a 45%,#a78bfa 75%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:1rem auto 0;max-width:32rem;color:#c3c7e8;font-size:1.15rem}
-.dock{display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-.dock a{display:block;border-radius:18px;transition:transform .2s}
-.dock img{display:block;width:56px;height:56px;border-radius:16px;box-shadow:0 8px 24px #0008}
-.dock a:hover,.dock a:focus-visible{transform:translateY(-6px) scale(1.08)}
-h2{margin:3rem 0 1.25rem;font-size:1.6rem;letter-spacing:-.02em}
-.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
-article{--c:#a78bfa;position:relative;display:flex;flex-direction:column;padding:1.5rem;border-radius:28px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,transparent),#ffffff0a 65%);border:1px solid #ffffff1f;transition:transform .25s,border-color .25s,box-shadow .25s}
-article:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 20px 50px -20px var(--c)}
-article img{width:88px;height:88px;border-radius:22px;box-shadow:0 10px 30px -8px var(--c)}
-h3{margin:1.1rem 0 .35rem;font-size:1.3rem;line-height:1.25}
-article p{margin:0 0 1.25rem;color:#c3c7e8;flex:1}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
-.play{padding:.65rem 1.25rem;border-radius:99px;background:#fff;color:#0b0d1f;font-weight:700;text-decoration:none}
-.play:hover{background:var(--c)}
-.policy{color:#c3c7e8;font-size:.9rem}
-a:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
-footer{padding:4rem 0 2.5rem;text-align:center;color:#8f94bd;font-size:.9rem}
-@media (max-width:30rem){.dock{gap:.5rem}.dock img{width:48px;height:48px;border-radius:14px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;background:var(--navy)}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:72rem;margin:0 auto;padding:0 var(--s5)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a{color:var(--indigo)}
+a:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.policy:focus-visible{border-radius:6px}
+
+.brand{display:flex;align-items:center;gap:var(--s5);padding:clamp(2.5rem,7vw,5rem) 0 var(--s4)}
+.brand img{flex:none;width:clamp(72px,11vw,112px);height:auto;border-radius:24%;box-shadow:0 12px 28px -12px #11173e73,0 0 0 1px #11173e14}
+h1{margin:0;font-size:clamp(2.25rem,6.5vw,4rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.tagline{margin:var(--s2) 0 0;font-size:clamp(1.0625rem,2.2vw,1.375rem);line-height:1.35;color:var(--indigo);font-weight:500}
+.lead{margin:var(--s4) 0 0;max-width:34rem;color:var(--muted);font-size:1.0625rem}
+.btn,.play{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--indigo);color:#fff;font-weight:600;text-decoration:none;transition:background-color .2s,transform .2s}
+.btn:hover,.play:hover{background:var(--navy)}
+.btn:active,.play:active{transform:scale(.97)}
+.btn{margin-top:var(--s5)}
+.btn svg{margin-left:var(--s2)}
+
+/* The wave strip is decoration only; text always sits on a solid surface. */
+.waves{display:block;width:100%;height:clamp(190px,30vw,400px);margin-top:var(--s4);pointer-events:none}
+.sea{background:var(--navy);padding-bottom:var(--r);margin-top:-1px}
+.w{animation:swell 9s ease-in-out infinite alternate}
+.w2{animation-duration:11s;animation-delay:-3s}.w3{animation-duration:13s;animation-delay:-6s}
+.w4{animation-duration:10s;animation-delay:-2s}.w5{animation-duration:12s;animation-delay:-5s}
+@keyframes swell{to{transform:translateY(10px)}}
+
+main{position:relative;margin-top:calc(var(--r)*-1);padding:var(--s6) 0 clamp(3rem,8vw,5rem);background:var(--sky);border-radius:var(--r) var(--r) 0 0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);margin-bottom:var(--s5)}
+h2{margin:0;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;line-height:1.2}
+.head p{margin:0;color:var(--muted)}
+.grid{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));margin:0;padding:0;list-style:none}
+.grid li{display:flex}
+article{display:flex;flex-direction:column;width:100%;padding:var(--s5);border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px #11173e0f,0 12px 32px -20px #2e3d9059;scroll-margin-top:var(--s5);transition:transform .25s,box-shadow .25s,border-color .25s}
+article:hover{transform:translateY(-4px);border-color:var(--light);box-shadow:0 1px 2px #11173e0f,0 22px 40px -20px #2e3d9080}
+article:target{border-color:var(--blue);box-shadow:0 0 0 3px var(--pale)}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)}
+.top img{width:72px;height:72px;border-radius:22%;box-shadow:0 6px 16px -8px #11173e80}
+.tag{padding:var(--s1) var(--s3);border-radius:99px;background:var(--pale);color:var(--navy);font-size:.8125rem;font-weight:600;line-height:1.4}
+h3{margin:var(--s4) 0 var(--s1);font-size:1.25rem;line-height:1.3;letter-spacing:-.01em}
+article p{flex:1;margin:0 0 var(--s5);color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
+.policy{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem;font-weight:500;text-underline-offset:3px}
+.policy:hover{color:var(--navy)}
+
+footer{background:var(--navy);color:#dcecf8;font-size:.9375rem}
+footer .waves{height:clamp(90px,13vw,170px);margin:0 0 -1px;background:var(--sky)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s5);padding-top:var(--s4);padding-bottom:var(--s6)}
+footer p{margin:0}
+
+@media (min-width:60rem){header .waves{margin-top:calc(clamp(190px,30vw,400px)*-.16)}}
+@media (max-width:34rem){.wrap{padding:0 var(--s4)}.brand{flex-direction:column;align-items:flex-start;gap:var(--s4)}.btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><div class="snow"></div></div>
-<div class="wrap">
 <header>
+<div class="wrap">
+<div class="brand">
+<img src="jakhasoft.png" alt="" width="112" height="112">
+<div>
 <h1>Jakha Soft</h1>
-<p>Small Android apps and games for holidays, fun and every day.</p>
-<nav class="dock" aria-label="Apps">
-<a href="#snowpost"><img src="icons/snowpost.png" alt="Snowpost"></a>
-<a href="#qorbobo"><img src="icons/qorbobo.png" alt="Qorbobo"></a>
-<a href="#goofbeat"><img src="icon.png" alt="Goofbeat"></a>
-<a href="#tasbih"><img src="icons/tasbih.png" alt="Tasbih"></a>
-<a href="#namoz"><img src="icons/namoz.png" alt="Namoz Vaqtlari"></a>
-<a href="#ramazon"><img src="icons/ramazon.png" alt="Ramazon taqvimi"></a>
-</nav>
+<p class="tagline">Simple, thoughtful software for everyday life.</p>
+</div>
+</div>
+<p class="lead">Small Android apps and games for holidays, fun and every day.</p>
+<a class="btn" href="https://play.google.com/store/apps/dev?id=7899815087663623614">All apps on Google Play<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</div>
+<svg class="waves" viewBox="0 0 1024 576" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<defs><linearGradient id="g1"><stop stop-color="#c7e8f9"/><stop offset=".5" stop-color="#c2e6f8"/><stop offset="1" stop-color="#b6e1f7"/></linearGradient><linearGradient id="g2"><stop stop-color="#73bdee"/><stop offset=".5" stop-color="#6fbaed"/><stop offset="1" stop-color="#63b2eb"/></linearGradient><linearGradient id="g3"><stop stop-color="#3b77d5"/><stop offset=".5" stop-color="#3b74d3"/><stop offset="1" stop-color="#396ecf"/></linearGradient><linearGradient id="g4"><stop stop-color="#303f95"/><stop offset=".5" stop-color="#2e3d90"/><stop offset="1" stop-color="#2d3b8d"/></linearGradient><linearGradient id="g5"><stop stop-color="#131943"/><stop offset=".5" stop-color="#11173e"/><stop offset="1" stop-color="#10163c"/></linearGradient></defs>
+<path id="w1" class="w w1" fill="url(#g1)" d="M0 576V155.0C5 157.3 21 164.7 32 169.0C43 173.3 53 177.2 64 181.0C75 184.8 85 188.8 96 192.0C107 195.2 117 197.8 128 200.0C139 202.2 149 203.8 160 205.0C171 206.2 182 207.2 192 207.0C203 206.8 214 205.5 224 204.0C235 202.5 246 200.7 256 198.0C267 195.3 278 191.8 288 188.0C299 184.2 310 179.7 320 175.0C331 170.3 342 165.3 352 160.0C363 154.7 374 148.8 384 143.0C395 137.2 406 131.0 416 125.0C427 119.0 438 112.8 448 107.0C459 101.2 470 95.2 480 90.0C491 84.8 502 80.3 513 76.0C523 71.7 533 67.5 544 64.0C554 60.5 565 57.5 576 55.0C586 52.5 597 50.2 608 49.0C618 47.8 629 47.8 640 48.0C650 48.2 661 48.7 672 50.0C682 51.3 693 53.7 704 56.0C714 58.3 725 60.7 736 64.0C746 67.3 757 72.0 768 76.0C778 80.0 789 83.7 800 88.0C810 92.3 821 97.5 832 102.0C842 106.5 853 110.7 864 115.0C875 119.3 885 124.2 896 128.0C907 131.8 917 135.0 928 138.0C939 141.0 949 144.0 960 146.0C971 148.0 981 149.2 992 150.0C1003 150.8 1019 150.8 1024 151.0V576Z"/>
+<path id="w2" class="w w2" fill="url(#g2)" d="M0 576V286.0C5 287.2 21 291.2 32 293.0C43 294.8 53 296.2 64 297.0C75 297.8 85 298.3 96 298.0C107 297.7 117 296.5 128 295.0C139 293.5 149 291.5 160 289.0C171 286.5 182 283.5 192 280.0C203 276.5 214 272.5 224 268.0C235 263.5 246 258.2 256 253.0C267 247.8 278 242.5 288 237.0C299 231.5 310 225.5 320 220.0C331 214.5 342 209.2 352 204.0C363 198.8 374 193.8 384 189.0C395 184.2 406 179.2 416 175.0C427 170.8 438 167.2 448 164.0C459 160.8 470 158.2 480 156.0C491 153.8 502 152.0 513 151.0C523 150.0 533 149.8 544 150.0C554 150.2 565 150.8 576 152.0C586 153.2 597 154.8 608 157.0C618 159.2 629 162.0 640 165.0C650 168.0 661 171.3 672 175.0C682 178.7 693 183.0 704 187.0C714 191.0 725 194.8 736 199.0C746 203.2 757 208.0 768 212.0C778 216.0 789 219.7 800 223.0C810 226.3 821 229.5 832 232.0C842 234.5 853 236.3 864 238.0C875 239.7 885 241.3 896 242.0C907 242.7 917 242.5 928 242.0C939 241.5 949 240.7 960 239.0C971 237.3 981 234.8 992 232.0C1003 229.2 1019 223.7 1024 222.0V576Z"/>
+<path id="w3" class="w w3" fill="url(#g3)" d="M0 576V390.0C5 389.5 21 388.5 32 387.0C43 385.5 53 383.5 64 381.0C75 378.5 85 375.5 96 372.0C107 368.5 117 364.3 128 360.0C139 355.7 149 350.7 160 346.0C171 341.3 182 337.0 192 332.0C203 327.0 214 321.2 224 316.0C235 310.8 246 305.8 256 301.0C267 296.2 278 291.5 288 287.0C299 282.5 310 277.8 320 274.0C331 270.2 342 266.8 352 264.0C363 261.2 374 259.0 384 257.0C395 255.0 406 253.0 416 252.0C427 251.0 438 250.8 448 251.0C459 251.2 470 251.8 480 253.0C491 254.2 502 255.8 513 258.0C523 260.2 533 263.2 544 266.0C554 268.8 565 271.8 576 275.0C586 278.2 597 281.3 608 285.0C618 288.7 629 293.3 640 297.0C650 300.7 661 303.7 672 307.0C682 310.3 693 314.0 704 317.0C714 320.0 725 322.7 736 325.0C746 327.3 757 329.5 768 331.0C778 332.5 789 333.7 800 334.0C810 334.3 821 333.7 832 333.0C842 332.3 853 331.7 864 330.0C875 328.3 885 325.7 896 323.0C907 320.3 917 317.5 928 314.0C939 310.5 949 306.3 960 302.0C971 297.7 981 292.8 992 288.0C1003 283.2 1019 275.5 1024 273.0V576Z"/>
+<path id="w4" class="w w4" fill="url(#g4)" d="M0 576V463.0C5 461.3 21 456.8 32 453.0C43 449.2 53 444.5 64 440.0C75 435.5 85 430.7 96 426.0C107 421.3 117 416.7 128 412.0C139 407.3 149 402.5 160 398.0C171 393.5 182 389.0 192 385.0C203 381.0 214 377.3 224 374.0C235 370.7 246 367.7 256 365.0C267 362.3 278 359.8 288 358.0C299 356.2 310 354.8 320 354.0C331 353.2 342 352.8 352 353.0C363 353.2 374 354.0 384 355.0C395 356.0 406 357.2 416 359.0C427 360.8 438 363.3 448 366.0C459 368.7 470 372.0 480 375.0C491 378.0 502 380.8 513 384.0C523 387.2 533 390.8 544 394.0C554 397.2 565 400.0 576 403.0C586 406.0 597 409.3 608 412.0C618 414.7 629 417.2 640 419.0C650 420.8 661 422.0 672 423.0C682 424.0 693 424.7 704 425.0C714 425.3 725 425.7 736 425.0C746 424.3 757 422.7 768 421.0C778 419.3 789 417.5 800 415.0C810 412.5 821 409.3 832 406.0C842 402.7 853 399.0 864 395.0C875 391.0 885 386.5 896 382.0C907 377.5 917 372.7 928 368.0C939 363.3 949 358.7 960 354.0C971 349.3 981 344.5 992 340.0C1003 335.5 1019 329.2 1024 327.0V576Z"/>
+<path id="w5" class="w w5" fill="url(#g5)" d="M0 576V521.0C5 518.8 21 512.2 32 508.0C43 503.8 53 500.0 64 496.0C75 492.0 85 487.7 96 484.0C107 480.3 117 477.2 128 474.0C139 470.8 149 467.5 160 465.0C171 462.5 182 460.5 192 459.0C203 457.5 214 456.7 224 456.0C235 455.3 246 454.8 256 455.0C267 455.2 278 456.2 288 457.0C299 457.8 310 458.5 320 460.0C331 461.5 342 463.7 352 466.0C363 468.3 374 471.3 384 474.0C395 476.7 406 479.2 416 482.0C427 484.8 438 488.2 448 491.0C459 493.8 470 496.5 480 499.0C491 501.5 502 503.8 513 506.0C523 508.2 533 510.3 544 512.0C554 513.7 565 515.2 576 516.0C586 516.8 597 517.0 608 517.0C618 517.0 629 516.8 640 516.0C650 515.2 661 513.7 672 512.0C682 510.3 693 508.3 704 506.0C714 503.7 725 501.2 736 498.0C746 494.8 757 490.7 768 487.0C778 483.3 789 480.0 800 476.0C810 472.0 821 467.3 832 463.0C842 458.7 853 454.2 864 450.0C875 445.8 885 442.0 896 438.0C907 434.0 917 429.7 928 426.0C939 422.3 949 419.0 960 416.0C971 413.0 981 410.2 992 408.0C1003 405.8 1019 403.8 1024 403.0V576Z"/>
+</svg>
+<div class="sea"></div>
 </header>
 <main>
-<h2>Holiday magic</h2>
-<div class="grid">
-<article id="snowpost" style="--c:#2dd4bf">
-<img src="icons/snowpost.png" alt="">
+<div class="wrap">
+<div class="head"><h2>Our apps</h2><p>Six apps on Google Play.</p></div>
+<ul class="grid">
+<li><article id="snowpost">
+<div class="top"><img src="icons/snowpost.png" alt="" width="72" height="72" loading="lazy"><span class="tag">Holiday magic</span></div>
 <h3>Snowpost: Call from Santa</h3>
 <p>A pretend call from Santa by name, Christmas greetings, cards and letters.</p>
-<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=uz.jakhasoft.santanewyear">Get on Google Play</a></div>
-</article>
-<article id="qorbobo" style="--c:#ff6b8a">
-<img src="icons/qorbobo.png" alt="">
+<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=uz.jakhasoft.santanewyear">Get on Google Play<span class="vh">: Snowpost</span></a></div>
+</article></li>
+<li><article id="qorbobo">
+<div class="top"><img src="icons/qorbobo.png" alt="" width="72" height="72" loading="lazy"><span class="tag">Holiday magic</span></div>
 <h3>Qorbobo: Yangi yil tabriklari</h3>
 <p>A play call from Qorbobo, New Year greetings, cards and letters in Uzbek.</p>
-<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=uz.jakhasoft.yangiyiltabriklariqorbobodanqongiroq">Get on Google Play</a></div>
-</article>
-</div>
-<h2>Play</h2>
-<div class="grid">
-<article id="goofbeat" style="--c:#ffd166">
-<img src="icon.png" alt="">
+<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=uz.jakhasoft.yangiyiltabriklariqorbobodanqongiroq">Get on Google Play<span class="vh">: Qorbobo</span></a></div>
+</article></li>
+<li><article id="goofbeat">
+<div class="top"><img src="icon.png" alt="" width="72" height="72" loading="lazy"><span class="tag">Play</span></div>
 <h3>Goofbeat: Funny Rhythm Game</h3>
 <p>A rhythm game you play with your toes, tongue and shoulders. Dignity not included.</p>
-<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.goofbeat.bodyrhythm">Get on Google Play</a><a class="policy" href="https://telegra.ph/Goofbeat-privacy-policy-12-24">Privacy policy</a></div>
-</article>
-</div>
-<h2>Every day</h2>
-<div class="grid">
-<article id="tasbih" style="--c:#60a5fa">
-<img src="icons/tasbih.png" alt="">
+<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.goofbeat.bodyrhythm">Get on Google Play<span class="vh">: Goofbeat</span></a><a class="policy" href="https://telegra.ph/Goofbeat-privacy-policy-12-24">Privacy policy<span class="vh"> for Goofbeat</span></a></div>
+</article></li>
+<li><article id="tasbih">
+<div class="top"><img src="icons/tasbih.png" alt="" width="72" height="72" loading="lazy"><span class="tag">Every day</span></div>
 <h3>Tasbih: Dhikr Counter</h3>
 <p>A dhikr counter with 10 tasbih styles. No ads, works offline.</p>
-<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.mannonov.tasbih">Get on Google Play</a><a class="policy" href="tasbih/privacy.html">Privacy policy</a></div>
-</article>
-<article id="namoz" style="--c:#f59e0b">
-<img src="icons/namoz.png" alt="">
+<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=com.mannonov.tasbih">Get on Google Play<span class="vh">: Tasbih</span></a><a class="policy" href="tasbih/privacy.html">Privacy policy<span class="vh"> for Tasbih</span></a></div>
+</article></li>
+<li><article id="namoz">
+<div class="top"><img src="icons/namoz.png" alt="" width="72" height="72" loading="lazy"><span class="tag">Every day</span></div>
 <h3>Namoz Vaqtlari: Prayer Times</h3>
 <p>Offline prayer times, Qibla, calendar, Jumuah alert and mosques in maps.</p>
-<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=uz.jakhasoft.namozvaqtlari">Get on Google Play</a></div>
-</article>
-<article id="ramazon" style="--c:#4ade80">
-<img src="icons/ramazon.png" alt="">
+<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=uz.jakhasoft.namozvaqtlari">Get on Google Play<span class="vh">: Namoz Vaqtlari</span></a></div>
+</article></li>
+<li><article id="ramazon">
+<div class="top"><img src="icons/ramazon.png" alt="" width="72" height="72" loading="lazy"><span class="tag">Every day</span></div>
 <h3>Ramazon taqvimi: Prayer Times</h3>
 <p>Offline prayer times, suhoor and iftar calendar, adhan reminders, 4 languages.</p>
-<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=uz.behadllc.ramdancalendar">Get on Google Play</a></div>
-</article>
+<div class="links"><a class="play" href="https://play.google.com/store/apps/details?id=uz.behadllc.ramdancalendar">Get on Google Play<span class="vh">: Ramazon taqvimi</span></a></div>
+</article></li>
+</ul>
 </div>
 </main>
-<footer>© 2026 Jakha Soft. Google Play is a trademark of Google LLC.</footer>
-</div>
+<footer>
+<svg class="waves" viewBox="0 240 1024 336" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#w3"/><use href="#w4"/><use href="#w5"/></svg>
+<div class="wrap"><p>© 2026 Jakha Soft</p><p>Google Play is a trademark of Google LLC.</p></div>
+</footer>
 </body>
 </html>
